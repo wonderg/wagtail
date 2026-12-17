@@ -211,6 +211,17 @@ class TestSearchPromotionsIndexView(AdminTemplateTestUtils, WagtailTestUtils, Te
             'Sorry, no promoted results match "<em>Hello</em>"',
         )
 
+    def test_search_preserves_explicit_ordering(self):
+        response = self.client.get(
+            reverse("wagtailsearchpromotions:index"), {"ordering": "-query_string"}
+        )
+        self.assertContains(
+            response,
+            '<input type="hidden" name="ordering" value="-query_string">',
+            html=True,
+            count=1,
+        )
+
     def test_search_with_results(self):
         SearchPromotion.objects.create(
             query=Query.get("search promotion query"),

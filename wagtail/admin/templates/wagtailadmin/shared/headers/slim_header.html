@@ -9,6 +9,7 @@
     - `history_url` - URL to the history view for the current object
     - `title` - title of the current page, to be displayed as a hidden h1 for screen readers
     - `search_url` - URL to the search view, should respond with a partial template for the results
+    - `ordering` - explicit sort order to retain on search or filtering
     - `search_form` - form to be rendered for search
     - `filters` - filters to be rendered
     - `icon_name` - name of the icon to be used in the header
@@ -73,6 +74,9 @@
                         data-w-swap-target-value="#listing-results"
                         data-w-swap-reflect-value="true"
                     >
+                        {% if ordering %}
+                            <input type="hidden" name="ordering" value="{{ ordering }}">
+                        {% endif %}
                         {% if search_form %}
                             {% for field in search_form %}
                                 {% formattedfield field=field sr_only_label=True icon="search" %}
